@@ -244,9 +244,22 @@ GIT_CACHE_MAX_AGE=5
 git_branch="${branch:-}"
 dirty=""
 
+file_mtime() {
+  local file="$1"
+  local mtime=""
+
+  if mtime=$(stat -f %m "$file" 2>/dev/null) && [[ "$mtime" =~ ^[0-9]+$ ]]; then
+    printf '%s\n' "$mtime"
+  elif mtime=$(stat -c %Y "$file" 2>/dev/null) && [[ "$mtime" =~ ^[0-9]+$ ]]; then
+    printf '%s\n' "$mtime"
+  else
+    printf '0\n'
+  fi
+}
+
 git_cache_is_stale() {
   [[ ! -f "$GIT_CACHE" ]] && return 0
-  local cache_age=$(( $(date +%s) - $(stat -f %m "$GIT_CACHE" 2>/dev/null || echo 0) ))
+  local cache_age=$(( $(date +%s) - $(file_mtime "$GIT_CACHE") ))
   (( cache_age > GIT_CACHE_MAX_AGE ))
 }
 
