@@ -9,8 +9,9 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-TARGET="$HOME/.claude/statusline.sh"
-SETTINGS="$HOME/.claude/settings.json"
+CONFIG_DIR="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
+TARGET="$CONFIG_DIR/statusline.sh"
+SETTINGS="$CONFIG_DIR/settings.json"
 
 echo "◆ claude-code-statusline installer"
 echo ""
@@ -41,29 +42,29 @@ if [[ -f "$SETTINGS" ]]; then
     echo ""
     echo '  "statusLine": {'
     echo '    "type": "command",'
-    echo '    "command": "~/.claude/statusline.sh",'
+    echo "    \"command\": \"$TARGET\","
     echo '    "timeout": 10'
     echo '  }'
     echo ""
   else
     echo ""
-    echo "Add this to your ~/.claude/settings.json:"
+    echo "Add this to your $SETTINGS:"
     echo ""
     echo '  "statusLine": {'
     echo '    "type": "command",'
-    echo '    "command": "~/.claude/statusline.sh",'
+    echo "    \"command\": \"$TARGET\","
     echo '    "timeout": 10'
     echo '  }'
     echo ""
   fi
 else
   echo ""
-  echo "No settings.json found. Create ~/.claude/settings.json with:"
+  echo "No settings.json found. Create $SETTINGS with:"
   echo ""
   echo '{'
   echo '  "statusLine": {'
   echo '    "type": "command",'
-  echo '    "command": "~/.claude/statusline.sh",'
+  echo "    \"command\": \"$TARGET\","
   echo '    "timeout": 10'
   echo '  }'
   echo '}'
