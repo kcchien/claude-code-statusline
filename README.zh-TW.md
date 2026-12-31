@@ -50,7 +50,8 @@
 ### 前置條件
 
 - 已安裝 [Claude Code](https://docs.anthropic.com/en/docs/claude-code)
-- `jq` — 用 `brew install jq`（macOS）或 `apt install jq`（Linux）安裝
+- `jq` — 用 `brew install jq`（macOS）、`apt install jq`（Linux）或 `winget install jqlang.jq`（Windows）安裝
+- 僅 Windows：[Git for Windows](https://git-scm.com/downloads/win)。Claude Code 透過 Git Bash 執行此腳本；下方的安裝指令請在 Git Bash 終端機中執行，安裝 `jq` 後需重新開啟終端機。
 
 ### 快速安裝
 

@@ -50,7 +50,8 @@ Turn the blank status bar into a real-time dashboard: model, context usage with 
 ### Prerequisites
 
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code) installed
-- `jq` — install with `brew install jq` (macOS) or `apt install jq` (Linux)
+- `jq` — install with `brew install jq` (macOS), `apt install jq` (Linux), or `winget install jqlang.jq` (Windows)
+- Windows only: [Git for Windows](https://git-scm.com/downloads/win). Claude Code runs the script with Git Bash; run the install commands below from a Git Bash terminal, and restart it after installing `jq`.
 
 ### Quick install
 

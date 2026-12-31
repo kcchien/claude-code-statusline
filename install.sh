@@ -18,7 +18,7 @@ echo ""
 # Check dependencies
 if ! command -v jq &>/dev/null; then
   echo "⚠ jq is required but not installed."
-  echo "  Install: brew install jq (macOS) or apt install jq (Linux)"
+  echo "  Install: brew install jq (macOS) apt install jq (Linux), or winget install jqlang.jq (Windows)"
   exit 1
 fi
 

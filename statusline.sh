@@ -103,7 +103,7 @@ parsed=$(echo "$input" | jq -r '
   (.model.display_name // ""),
   (.context_window.used_percentage // 0 | tostring),
   (.cost.total_cost_usd // 0 | tostring),
-  (.workspace.current_dir // "." | split("/") | last),
+  (.workspace.current_dir // "." | gsub("\\\\"; "/") | split("/") | last),
   (.worktree.branch // ""),
   (.rate_limits.five_hour.used_percentage // -1 | tostring),
   (.rate_limits.seven_day.used_percentage // -1 | tostring),
@@ -116,6 +116,8 @@ parsed=$(echo "$input" | jq -r '
   (.worktree.name // ""),
   "END"
 ' 2>/dev/null) || fallback_prompt "─ │ parse error"
+# Windows 版 jq 輸出 CRLF，需移除 \r，否則數值運算會失敗
+parsed=${parsed//$'\r'/}
 
 {
   IFS= read -r model_name
@@ -246,7 +248,7 @@ dirty=""
 
 git_cache_is_stale() {
   [[ ! -f "$GIT_CACHE" ]] && return 0
-  local cache_age=$(( $(date +%s) - $(stat -f %m "$GIT_CACHE" 2>/dev/null || echo 0) ))
+  local cache_age=$(( $(date +%s) - $(stat -c %Y "$GIT_CACHE" 2>/dev/null || stat -f %m "$GIT_CACHE" 2>/dev/null || echo 0) ))
   (( cache_age > GIT_CACHE_MAX_AGE ))
 }
 
