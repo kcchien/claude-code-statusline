@@ -244,19 +244,31 @@ fi
 # Git 分支與髒標記（帶快取）
 # ═══════════════════════════════════════════════════════════════
 
-GIT_CACHE="/tmp/claude-statusline-git-cache"
+# 每個目錄各自一個快取檔，避免不同 session 互相覆蓋。
+# 檔名取路徑尾段（避免超過檔名長度上限），完整路徑寫入檔案內比對。
+cache_key="${cwd_full//[\/\\:]/%}"
+if (( ${#cache_key} > 60 )); then cache_key="${cache_key:${#cache_key}-60}"; fi
+GIT_CACHE="/tmp/claude-statusline-git-cache-${cache_key}"
 GIT_CACHE_MAX_AGE=5
 
 git_branch="${branch:-}"
 dirty=""
+cached_br="" cached_dt="" cached_path=""
+
+read_git_cache() {
+  cached_br="" cached_dt="" cached_path=""
+  [[ -f "$GIT_CACHE" ]] || return 0
+  IFS='|' read -r cached_br cached_dt cached_path < "$GIT_CACHE" || true
+}
 
 git_cache_is_stale() {
-  [[ ! -f "$GIT_CACHE" ]] && return 0
+  [[ ! -f "$GIT_CACHE" || "$cached_path" != "$cwd_full" ]] && return 0
   local cache_age=$(( $(date +%s) - $(stat -c %Y "$GIT_CACHE" 2>/dev/null || stat -f %m "$GIT_CACHE" 2>/dev/null || echo 0) ))
   (( cache_age > GIT_CACHE_MAX_AGE ))
 }
 
 if [[ -n "${cwd_full:-}" && -d "${cwd_full:-}" ]]; then
+  read_git_cache
   if git_cache_is_stale; then
     if git -C "$cwd_full" rev-parse --git-dir &>/dev/null; then
       cached_branch="${git_branch}"
@@ -271,17 +283,15 @@ if [[ -n "${cwd_full:-}" && -d "${cwd_full:-}" ]]; then
          ! git -C "$cwd_full" -c core.useBuiltinFSMonitor=false diff --cached --quiet 2>/dev/null; then
         cached_dirty="*"
       fi
-      echo "${cached_branch}|${cached_dirty}" > "$GIT_CACHE"
+      echo "${cached_branch}|${cached_dirty}|${cwd_full}" > "$GIT_CACHE"
     else
-      echo "|" > "$GIT_CACHE"
+      echo "||${cwd_full}" > "$GIT_CACHE"
     fi
+    read_git_cache
   fi
 
-  if [[ -f "$GIT_CACHE" ]]; then
-    IFS='|' read -r cached_br cached_dt < "$GIT_CACHE"
-    if [[ -z "$git_branch" ]]; then git_branch="${cached_br}"; fi
-    dirty="${cached_dt}"
-  fi
+  if [[ -z "$git_branch" ]]; then git_branch="${cached_br}"; fi
+  dirty="${cached_dt}"
 fi
 
 # ═══════════════════════════════════════════════════════════════

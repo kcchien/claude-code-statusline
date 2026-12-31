@@ -110,7 +110,7 @@ Claude Code's `statusLine` hook sends a JSON payload to your script via stdin af
 This script:
 
 1. **Single `jq` call** (~3ms) — parses all 14 fields at once
-2. **Git cache** (~0ms on cache hit, ~40ms on refresh) — dirty check cached for 5 seconds in `/tmp/`
+2. **Git cache** (~0ms on cache hit, ~40ms on refresh) — dirty check cached per directory for 5 seconds in `/tmp/`
 3. **Smart assembly** — only non-zero sections are rendered
 4. **`printf '%b'`** — interprets ANSI escape codes for the final colored output
 
