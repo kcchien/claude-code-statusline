@@ -50,7 +50,8 @@ Turn the blank status bar into a real-time dashboard: model, context usage with 
 ### Prerequisites
 
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code) installed
-- `jq` — install with `brew install jq` (macOS) or `apt install jq` (Linux)
+- `jq` — install with `brew install jq` (macOS), `apt install jq` (Linux), or `winget install jqlang.jq` (Windows)
+- Windows only: [Git for Windows](https://git-scm.com/downloads/win). Claude Code runs the script with Git Bash; run the install commands below from a Git Bash terminal, and restart it after installing `jq`.
 
 ### Quick install
 
@@ -93,7 +94,7 @@ All configuration is via environment variables. Add them to your `~/.zshrc` or `
 | `CLAUDE_STATUSLINE_ASCII` | `0` | Set to `1` for pure ASCII mode (no Unicode) |
 | `CLAUDE_STATUSLINE_NERDFONT` | `0` | Set to `1` to enable [Nerd Font](https://www.nerdfonts.com/) icons |
 | `CLAUDE_STATUSLINE_POWERLINE` | follows NERDFONT | Set to `1` for Powerline arrow separators |
-| `COLORTERM` | (system) | `truecolor` or `24bit` enables gradient progress bar |
+| `COLORTERM` | (system) | `truecolor` or `24bit` enables gradient progress bar. Not needed on Windows or in Windows Terminal, where it is always enabled. |
 
 Example:
 
@@ -109,7 +110,7 @@ Claude Code's `statusLine` hook sends a JSON payload to your script via stdin af
 This script:
 
 1. **Single `jq` call** (~3ms) — parses all 14 fields at once
-2. **Git cache** (~0ms on cache hit, ~40ms on refresh) — dirty check cached for 5 seconds in `/tmp/`
+2. **Git cache** (~0ms on cache hit, ~40ms on refresh) — dirty check cached per directory for 5 seconds in `/tmp/`
 3. **Smart assembly** — only non-zero sections are rendered
 4. **`printf '%b'`** — interprets ANSI escape codes for the final colored output
 

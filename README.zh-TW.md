@@ -50,7 +50,8 @@
 ### 前置條件
 
 - 已安裝 [Claude Code](https://docs.anthropic.com/en/docs/claude-code)
-- `jq` — 用 `brew install jq`（macOS）或 `apt install jq`（Linux）安裝
+- `jq` — 用 `brew install jq`（macOS）、`apt install jq`（Linux）或 `winget install jqlang.jq`（Windows）安裝
+- 僅 Windows：[Git for Windows](https://git-scm.com/downloads/win)。Claude Code 透過 Git Bash 執行此腳本；下方的安裝指令請在 Git Bash 終端機中執行，安裝 `jq` 後需重新開啟終端機。
 
 ### 快速安裝
 
@@ -91,7 +92,7 @@ chmod +x ~/.claude/statusline.sh
 | `CLAUDE_STATUSLINE_ASCII` | `0` | 設為 `1` 啟用純 ASCII 模式（無 Unicode） |
 | `CLAUDE_STATUSLINE_NERDFONT` | `0` | 設為 `1` 啟用 [Nerd Font](https://www.nerdfonts.com/) 圖示 |
 | `CLAUDE_STATUSLINE_POWERLINE` | 跟隨 NERDFONT | 設為 `1` 啟用 Powerline 箭頭分隔符 |
-| `COLORTERM` | （系統自動） | `truecolor` 或 `24bit` 時啟用漸層進度條 |
+| `COLORTERM` | （系統自動） | `truecolor` 或 `24bit` 時啟用漸層進度條。Windows 與 Windows Terminal 上一律啟用，不需設定。 |
 
 ```bash
 # 範例：在 ~/.zshrc 中
@@ -105,7 +106,7 @@ Claude Code 的 `statusLine` 機制會在每次助理回覆後，把完整的 se
 本腳本的處理流程：
 
 1. **單次 `jq` 呼叫**（~3ms）——一次解析全部 14 個欄位
-2. **Git 快取**（命中 ~0ms，重整 ~40ms）——髒標記結果快取在 `/tmp/`，5 秒更新一次
+2. **Git 快取**（命中 ~0ms，重整 ~40ms）——髒標記結果按目錄分別快取在 `/tmp/`，5 秒更新一次
 3. **智慧組裝**——只有非零的區段才會出現在畫面上
 4. **`printf '%b'`**——最終解釋 ANSI 跳脫碼，輸出彩色結果
 
