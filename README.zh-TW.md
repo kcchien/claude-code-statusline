@@ -92,7 +92,7 @@ chmod +x ~/.claude/statusline.sh
 | `CLAUDE_STATUSLINE_ASCII` | `0` | 設為 `1` 啟用純 ASCII 模式（無 Unicode） |
 | `CLAUDE_STATUSLINE_NERDFONT` | `0` | 設為 `1` 啟用 [Nerd Font](https://www.nerdfonts.com/) 圖示 |
 | `CLAUDE_STATUSLINE_POWERLINE` | 跟隨 NERDFONT | 設為 `1` 啟用 Powerline 箭頭分隔符 |
-| `COLORTERM` | （系統自動） | `truecolor` 或 `24bit` 時啟用漸層進度條 |
+| `COLORTERM` | （系統自動） | `truecolor` 或 `24bit` 時啟用漸層進度條。Windows 與 Windows Terminal 上一律啟用，不需設定。 |
 
 ```bash
 # 範例：在 ~/.zshrc 中

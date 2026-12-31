@@ -11,6 +11,7 @@
 #   CLAUDE_STATUSLINE_NERDFONT=1  啟用 Nerd Font 圖示
 #   CLAUDE_STATUSLINE_POWERLINE=1 啟用 Powerline 分隔符（預設跟隨 NERDFONT）
 #   COLORTERM=truecolor|24bit     系統自動設定，啟用真彩色漸層
+#                                 （Windows 與 Windows Terminal 不需設定）
 
 set -euo pipefail
 
@@ -22,7 +23,10 @@ USE_ASCII="${CLAUDE_STATUSLINE_ASCII:-0}"
 USE_NERDFONT="${CLAUDE_STATUSLINE_NERDFONT:-0}"
 USE_POWERLINE="${CLAUDE_STATUSLINE_POWERLINE:-$USE_NERDFONT}"
 USE_TRUECOLOR=0
-if [[ "${COLORTERM:-}" == "truecolor" || "${COLORTERM:-}" == "24bit" ]]; then
+# Windows 通常不設定 COLORTERM，但其終端機支援真彩色
+# （WT_SESSION 涵蓋在 Windows Terminal 中執行的 WSL）
+if [[ "${COLORTERM:-}" == "truecolor" || "${COLORTERM:-}" == "24bit" ||
+      "$OSTYPE" == msys* || "$OSTYPE" == cygwin* || -n "${WT_SESSION:-}" ]]; then
   USE_TRUECOLOR=1
 fi
 
